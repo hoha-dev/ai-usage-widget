@@ -117,6 +117,7 @@ mod tests {
                     percent_used: session_percent,
                     resets_at,
                     reset_unparsed: None,
+                    reset_display: None,
                     window_seconds: None,
                     forecast: None,
                 }),

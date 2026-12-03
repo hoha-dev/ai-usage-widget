@@ -16,7 +16,7 @@ nhất và phiên đang mở của Codex đều tính theo token.
 ┌──────────────────────────────────┐
 │  Phiên 5 giờ      41%            │   ← ví dụ một cột Claude Code
 │  ████████░░░░░░░░  còn 1h52m     │
-│  nếu dùng như hiện tại: 68% khi reset │   ← dự đoán
+│  resets 12:50am (Asia/Saigon) │   ← thời gian reset tiếp theo
 ├──────────────────────────────────┤
 │  Tuần · mọi model     23%  ███░░░░   │
 │  Tuần · Fable     22%  ███░░░░   │
@@ -89,7 +89,7 @@ Toàn bộ danh sách, kèm trạng thái mặc định:
 | Thẻ | Mặc định | Nguồn |
 |---|---|---|
 | Phần trăm session + đếm ngược tới reset | bật | Claude: `/usage`; Codex: JSONL |
-| Dự đoán cạn hạn mức | bật | tính ra |
+| Thời gian reset lần tiếp theo | bật | nguồn hạn mức |
 | Phần trăm tuần chung | bật | Claude: `/usage`; Codex: JSONL |
 | Phần trăm tuần theo model | bật | Claude: `/usage`, khi nguồn có trả về |
 | Tiền hôm nay (Codex: token) + so với trung bình 7 ngày | bật | JSONL |
@@ -157,3 +157,8 @@ Năm trạng thái dưới đây dễ bị bỏ sót và làm người dùng tin
 
 Số tiền luôn kèm ngữ cảnh **"quy đổi theo giá API"**, và chỉ Claude có số tiền. Đây không phải tiền bị trừ khỏi
 tài khoản subscription. Nhầm chỗ này là nhầm nghiêm trọng nhất mà app có thể gây ra.
+
+Dòng reset giữ nguyên lời CLI, kể cả giờ và múi giờ, ví dụ
+`resets 12:50am (Asia/Saigon)`. Codex chỉ cung cấp timestamp nên backend
+định dạng ngày, giờ địa phương và UTC offset. Khóa cấu hình `forecast` được
+giữ để tương thích cấu hình đã lưu; giờ điều khiển dòng reset, không hiện dự đoán.

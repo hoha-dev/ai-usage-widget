@@ -72,6 +72,7 @@ mod tests {
             percent_used: percent,
             resets_at: now + until_reset,
             reset_unparsed: None,
+            reset_display: None,
             window_seconds: None,
             forecast: None,
         }

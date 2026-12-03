@@ -64,10 +64,9 @@ function bar(percent) {
 }
 
 /**
- * One limit window: the percentage, a bar, the countdown, and where the
- * current rate is heading.
+ * One limit window: the percentage, a bar, the countdown, and the next reset.
  */
-function limitCard(label, window_, showForecast) {
+function limitCard(label, window_, showReset) {
   const card = element("section", "card");
 
   const head = element("div", "row");
@@ -88,28 +87,10 @@ function limitCard(label, window_, showForecast) {
       : t.resetUnknown));
   }
 
-  if (showForecast && window_.forecast) {
-    card.append(forecastLine(window_.forecast));
+  if (showReset && window_.resetDisplay) {
+    card.append(element("div", "reset-time", window_.resetDisplay));
   }
   return card;
-}
-
-/** The line that says where the current rate lands, not where it stands. */
-function forecastLine(forecast) {
-  if (forecast.exhaustedAt) {
-    const line = element(
-      "div",
-      "forecast",
-      t.runsOutAt(formatClock(forecast.exhaustedAt)),
-    );
-    line.dataset.level = "danger";
-    return line;
-  }
-  return element(
-    "div",
-    "forecast",
-    t.projected(Math.round(forecast.projectedPercent)),
-  );
 }
 
 /**

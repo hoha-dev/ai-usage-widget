@@ -87,6 +87,17 @@ impl RateLimitReading {
                 percent_used: if expired { 0.0 } else { raw.used_percent },
                 resets_at: if expired { 0 } else { raw.resets_at },
                 reset_unparsed: None,
+                reset_display: if expired || raw.resets_at == 0 {
+                    None
+                } else {
+                    chrono::DateTime::from_timestamp(raw.resets_at, 0).map(|time| {
+                        format!(
+                            "resets {}",
+                            time.with_timezone(&chrono::Local)
+                                .format("%Y-%m-%d %H:%M (%:z)")
+                        )
+                    })
+                },
                 window_seconds: Some(raw.window_minutes * 60),
                 forecast: None,
             };

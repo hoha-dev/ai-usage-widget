@@ -118,6 +118,9 @@ pub struct Window {
     pub percent_used: f64,
     /// Unix seconds; 0 when unknown.
     pub resets_at: i64,
+    /// Reset label supplied by the source, or formatted from its timestamp.
+    #[serde(default)]
+    pub reset_display: Option<String>,
     /// Original CLI reset text when no unambiguous timestamp could be parsed.
     #[serde(default)]
     pub reset_unparsed: Option<String>,

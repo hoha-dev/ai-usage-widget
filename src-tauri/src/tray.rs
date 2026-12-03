@@ -426,6 +426,7 @@ mod tests {
             percent_used: percent,
             resets_at: 1,
             reset_unparsed: None,
+            reset_display: None,
             window_seconds: None,
             forecast: None,
         };

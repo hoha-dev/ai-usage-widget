@@ -332,7 +332,7 @@ pub fn parse_limits(text: &str, now: i64) -> Limits {
             continue;
         };
 
-        if line.starts_with("Current session") {
+        if line.starts_with("Current session") || line.starts_with("You've hit your 5-hour limit") {
             limits.session = Some(window);
         } else if line.starts_with("Current week") {
             match bracketed_name(line) {
@@ -364,7 +364,13 @@ fn parse_window(line: &str, now: i64) -> Option<Window> {
         .map(|marker| line[marker.end()..].trim());
     let parsed = reset_text.and_then(|text| parse_reset(text, now));
     Some(Window {
-        percent_used: parse_percent(line)?,
+        percent_used: parse_percent(line).or_else(|| {
+            line.starts_with("You've hit your 5-hour limit")
+                .then_some(100.0)
+        })?,
+        reset_display: RESET_MARKER
+            .find(line)
+            .map(|marker| line[marker.start()..].trim().to_owned()),
         resets_at: parsed.unwrap_or(0),
         reset_unparsed: reset_text
             .filter(|text| parsed.is_none() && !text.is_empty())
@@ -556,6 +562,37 @@ Last 24h · 1115 requests · 11 sessions";
             .single()
             .expect("noon")
             .timestamp()
+    }
+
+    #[test]
+    fn hit_limit_preserves_the_next_reset_label() {
+        let session = parse_limits(
+            "You've hit your 5-hour limit · resets 12:50am (Asia/Saigon)",
+            sep_10_2026(),
+        )
+        .session
+        .expect("session limit");
+        assert_eq!(session.percent_used, 100.0);
+        assert_eq!(
+            session.reset_display.as_deref(),
+            Some("resets 12:50am (Asia/Saigon)")
+        );
+        let expected = Ho_Chi_Minh
+            .with_ymd_and_hms(2026, 9, 11, 0, 50, 0)
+            .single()
+            .unwrap()
+            .timestamp();
+        assert_eq!(session.resets_at, expected);
+    }
+
+    #[test]
+    fn parsed_reset_keeps_the_source_label() {
+        let session = parse_limits(REPORT, sep_10_2026()).session.unwrap();
+        assert!(session.resets_at > 0);
+        assert_eq!(
+            session.reset_display.as_deref(),
+            Some("resets Sep 10, 2:40pm (Asia/Ho_Chi_Minh)")
+        );
     }
 
     #[test]

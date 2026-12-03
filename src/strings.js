@@ -135,7 +135,7 @@ const STRINGS = {
 
       cards: {
         session: "Phần trăm phiên",
-        forecast: "Dự đoán hết hạn mức",
+        forecast: "Thời gian reset lần tiếp theo",
         weekAll: "Phần trăm tuần chung",
         weekModel: "Phần trăm tuần theo model",
         costToday: "Tiền hôm nay (Codex: token)",
@@ -264,7 +264,7 @@ const STRINGS = {
 
       cards: {
         session: "Session percentage",
-        forecast: "Forecast of running out",
+        forecast: "Next reset time",
         weekAll: "Weekly percentage, all models",
         weekModel: "Weekly percentage per model",
         costToday: "Today's cost (Codex: tokens)",
