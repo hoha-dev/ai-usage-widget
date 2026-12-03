@@ -1,0 +1,16 @@
+{
+  "name": "ai-usage-widget",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoha-dev/ai-usage-widget.git"
+  },
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}
